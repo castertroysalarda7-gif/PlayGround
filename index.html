@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#111c1a">
+  <link rel="icon" href="data:,">
+  <title>Last Bell — St. Francis of Assisi School</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand-mark">✳</div>
+      <div class="brand-copy"><span class="eyebrow">ST. FRANCIS OF ASSISI SCHOOL · CEBU</span><h1>LAST BELL</h1></div>
+      <div class="top-status"><span class="pulse"></span><span id="statusText">CAMPUS ALERT</span></div>
+      <button class="sound-button" id="soundButton" aria-label="Toggle sound">♫ <span>SOUND</span></button>
+    </header>
+    <section class="stage-wrap">
+      <canvas id="gameCanvas" aria-label="Isometric school campus rescue game"></canvas>
+      <div class="vignette"></div>
+      <div class="hud-top">
+        <div class="objective-card"><span class="objective-icon">⌖</span><div><small>YOUR MISSION</small><strong>Find your classmates. Get them to safety.</strong></div></div>
+        <div class="timer-card"><span class="timer-label">UNTIL THE LAST BELL</span><strong id="timer">01:30</strong><div class="timer-track"><i id="timerBar"></i></div></div>
+      </div>
+      <div class="world-label" id="worldLabel"><span>◉</span> MAIN QUADRANGLE</div>
+      <div class="interaction-hint" id="interactionHint"></div>
+      <div class="toast" id="toast"></div>
+      <aside class="roster-card">
+        <div class="roster-head"><div><small>CLASS 6 · SECTION FRANCIS</small><strong>SAFE ROSTER</strong></div><span class="roster-count" id="rosterCount">0 / 5</span></div>
+        <div class="roster-list" id="rosterList"></div>
+        <div class="safe-note"><span>✚</span><span><b>SAFE ZONE</b><br>Bring everyone to the gym</span></div>
+      </aside>
+      <div class="controls-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>MOVE</span><em>·</em><kbd>E</kbd><span>HELP / RESCUE</span></div>
+      <div class="mobile-controls" id="mobileControls"><div class="dpad"><button data-dir="up">▲</button><div><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button></div></div><button class="action-button" id="actionButton">HELP</button></div>
+      <div class="overlay" id="startOverlay">
+        <div class="intro-card">
+          <div class="intro-kicker"><span class="pulse"></span> CEBU CITY · 10:42 AM</div>
+          <div class="intro-emblem">✳</div>
+          <p class="intro-school">ST. FRANCIS OF ASSISI SCHOOL</p>
+          <h2>THE LAST<br><span>BELL</span></h2>
+          <p class="intro-story">The morning bell never rang. Something is wrong across campus—and your classmates are still out there. Find them, stay clear of the infected, and bring everyone to the gym.</p>
+          <div class="intro-facts"><span>⌖ <b>5 classmates</b> to find</span><span>◷ <b>90 seconds</b> to get out</span></div>
+          <button class="start-button" id="startButton">ENTER THE CAMPUS <span>→</span></button>
+          <p class="disclaimer">A fictional school rescue adventure · No graphic violence</p>
+        </div>
+      </div>
+      <div class="overlay result-overlay hidden" id="resultOverlay"><div class="result-card"><div class="result-symbol" id="resultSymbol">✳</div><p class="intro-school">ST. FRANCIS OF ASSISI SCHOOL · CEBU</p><h2 id="resultTitle">EVERYONE'S SAFE.</h2><p id="resultMessage"></p><button class="start-button" id="restartButton">PLAY AGAIN <span>↻</span></button></div></div>
+      <div class="mobile-tip">Use the arrows to move · tap HELP near a classmate</div>
+    </section>
+    <footer class="footer"><span>✳ &nbsp; COURAGE. KINDNESS. KEEP MOVING.</span><span>FICTIONAL SURVIVAL ADVENTURE &nbsp;·&nbsp; MADE FOR THE CLASS OF FRANCIS</span></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
