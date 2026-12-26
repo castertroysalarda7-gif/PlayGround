@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101513">
+  <title>LAST BELL — St. Francis of Assisi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main id="game" aria-label="Last Bell first person survival game">
+    <canvas id="scene"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <div id="hud" class="hidden">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark">✳</span><span>ST. FRANCIS <small>CEBU · 06:42 PM</small></span></div>
+        <div class="mission"><span class="live-dot"></span><span>EVACUATION IN PROGRESS</span></div>
+        <div class="rescued"><span id="rescue-count">0</span><span class="slash">/</span><span>3 SAFE</span><span class="people-icon">♙</span></div>
+      </header>
+      <section class="objective-card">
+        <span class="eyebrow">YOUR OBJECTIVE</span>
+        <strong id="objective">Find your classmates</strong>
+        <div class="objective-sub" id="objective-sub">Search the campus buildings. Bring everyone to the front gate.</div>
+      </section>
+      <div class="health-wrap"><span class="eyebrow">CONDITION</span><div class="health-track"><div id="health-fill"></div></div><span id="health-label">100</span></div>
+      <div class="location-pill"><span class="pin">⌖</span><span id="location">CAMPUS COURTYARD</span></div>
+      <div class="crosshair"><i></i><i></i></div>
+      <div id="prompt" class="prompt hidden"><span class="keycap">E</span><span id="prompt-text">RESCUE CLASSMATE</span></div>
+      <div id="toast" class="toast"></div>
+      <div class="bottom-hint"><span>W A S D <b>MOVE</b></span><span>SHIFT <b>SPRINT</b></span><span>CLICK <b>SWING</b></span><span>E <b>INTERACT</b></span><span>ESC <b>PAUSE</b></span></div>
+      <div id="mobile-controls" class="mobile-controls">
+        <div class="dpad"><button data-move="forward" aria-label="Move forward">▲</button><div><button data-move="left" aria-label="Move left">◀</button><button data-move="back" aria-label="Move back">▼</button><button data-move="right" aria-label="Move right">▶</button></div></div>
+        <div class="mobile-actions"><button id="touch-look" aria-label="Look around">LOOK</button><button id="touch-swing" aria-label="Swing weapon">SWING</button><button id="touch-use" aria-label="Interact">HELP</button></div>
+      </div>
+    </div>
+    <section id="start-screen" class="screen">
+      <div class="screen-backdrop"></div>
+      <div class="start-content">
+        <div class="edition"><span class="edition-line"></span> A CEBU NIGHTFALL STORY <span class="edition-line"></span></div>
+        <div class="crest">✳</div>
+        <p class="school-name">ST. FRANCIS OF ASSISI SCHOOL <span>CEBU, PHILIPPINES</span></p>
+        <h1>LAST<br><em>BELL</em></h1>
+        <p class="intro">The final bell rang. The halls went quiet.<br>Three classmates are still inside.</p>
+        <button id="start-button" class="primary-button">ENTER THE CAMPUS <span>→</span></button>
+        <div class="start-foot"><span>FIRST-PERSON SURVIVAL</span><span>WASD TO MOVE · MOUSE TO LOOK</span></div>
+      </div>
+      <div class="date-stamp">DAY 01 &nbsp; / &nbsp; 18:42</div>
+      <div class="story-note">“Don’t leave anyone behind.”<br><span>— your last message from Mara</span></div>
+    </section>
+    <section id="pause-screen" class="screen hidden">
+      <div class="pause-card"><span class="eyebrow">ST. FRANCIS · CEBU</span><h2>Catch your breath.</h2><p>The halls are still waiting.</p><button id="resume-button" class="primary-button">BACK TO THE CAMPUS <span>→</span></button><button id="restart-button" class="text-button">RESTART NIGHT</button></div>
+    </section>
+    <section id="end-screen" class="screen hidden">
+      <div class="pause-card"><span class="eyebrow" id="end-kicker">EVACUATION COMPLETE</span><h2 id="end-title">Nobody left behind.</h2><p id="end-copy">Together, you made it out of St. Francis.</p><button id="again-button" class="primary-button">PLAY AGAIN <span>↻</span></button></div>
+    </section>
+    <div class="vignette" aria-hidden="true"></div>
+  </main>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
